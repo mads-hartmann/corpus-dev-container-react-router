@@ -1,0 +1,20 @@
+tasks:
+  installDeps:
+    name: Install dependencies
+    description: Install npm dependencies from package-lock.json.
+    command: |
+      npm ci
+    triggeredBy:
+      - postDevcontainerStart
+
+services:
+  devServer:
+    name: React Router Dev Server
+    description: Run the React Router development server with HMR.
+    commands:
+      start: |
+        npm run dev
+      ready: |
+        curl -sf http://localhost:5173 > /dev/null
+    triggeredBy:
+      - postDevcontainerStart

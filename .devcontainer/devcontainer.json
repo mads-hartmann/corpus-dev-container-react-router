@@ -1,0 +1,13 @@
+// The Dev Container format allows you to configure your environment.
+// See https://aka.ms/devcontainer.json for more information.
+{
+	"name": "corpus-dev-container-react-router",
+	"image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+	"forwardPorts": [5173],
+	"portsAttributes": {
+		"5173": {
+			"label": "React Router Dev Server",
+			"onAutoForward": "notify"
+		}
+	}
+}
