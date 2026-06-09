@@ -1,0 +1,31 @@
+tasks:
+  installDeps:
+    name: Install dependencies
+    description: Install npm dependencies from the lockfile.
+    command: |
+      npm ci
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  build:
+    name: Build
+    description: Create a production build with React Router.
+    command: |
+      npm run build
+    triggeredBy:
+      - manual
+    dependsOn:
+      - installDeps
+
+services:
+  dev-server:
+    name: Dev Server
+    description: React Router dev server with HMR.
+    commands:
+      start: |
+        ona environment port open 5173 --dont-wait --admission creator_only --name "dev-server"
+        npm run dev -- --host 0.0.0.0
+      ready: |
+        curl -sf http://localhost:5173
