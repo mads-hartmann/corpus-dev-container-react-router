@@ -1,0 +1,11 @@
+{
+	"name": "corpus-dev-container-react-router",
+	"image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+	"forwardPorts": [5173],
+	"portsAttributes": {
+		"5173": {
+			"label": "Dev Server",
+			"onAutoForward": "notify"
+		}
+	}
+}
