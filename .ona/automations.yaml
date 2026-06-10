@@ -1,0 +1,50 @@
+tasks:
+  installDeps:
+    name: Install dependencies
+    description: Install npm dependencies for the project.
+    command: |
+      npm ci
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  build:
+    name: Build
+    description: Create a production build with React Router.
+    command: |
+      npm run build
+    triggeredBy:
+      - manual
+    dependsOn:
+      - installDeps
+
+  typecheck:
+    name: Typecheck
+    description: Generate route types and run the TypeScript compiler.
+    command: |
+      npm run typecheck
+    triggeredBy:
+      - manual
+    dependsOn:
+      - installDeps
+
+services:
+  dev-server:
+    name: Dev Server
+    description: React Router (Vite) development server with HMR.
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
+    commands:
+      start: |
+        ona environment port open 5173 --dont-wait --admission creator_only --name "dev-server"
+        for i in $(seq 1 30); do
+          ONA_ALLOWED_HOST="$(ona environment port get 5173 -f URL 2>/dev/null | cut -c 9-)"
+          [ -n "$ONA_ALLOWED_HOST" ] && break
+          sleep 1
+        done
+        export ONA_ALLOWED_HOST
+        npm run dev -- --host 0.0.0.0 --port 5173
+      ready: |
+        curl -sf http://localhost:5173 > /dev/null

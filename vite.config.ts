@@ -7,4 +7,10 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
   },
+  server: {
+    // Allow the Ona forwarded-port host through Vite's Host-header check in dev.
+    allowedHosts: process.env.ONA_ALLOWED_HOST
+      ? [process.env.ONA_ALLOWED_HOST]
+      : [],
+  },
 });
