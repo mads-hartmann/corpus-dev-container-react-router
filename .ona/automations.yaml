@@ -1,0 +1,44 @@
+tasks:
+  installDeps:
+    name: Install dependencies
+    description: Install npm dependencies from the lockfile.
+    command: |
+      npm ci
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  build:
+    name: Build
+    description: Create a production build with React Router.
+    command: |
+      npm run build
+    triggeredBy:
+      - manual
+    dependsOn:
+      - installDeps
+
+  typecheck:
+    name: Typecheck
+    description: Generate React Router types and run the TypeScript compiler.
+    command: |
+      npm run typecheck
+    triggeredBy:
+      - manual
+    dependsOn:
+      - installDeps
+
+services:
+  devServer:
+    name: React Router Dev Server
+    description: Run the React Router (Vite) dev server with HMR.
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
+    commands:
+      start: |
+        ona environment port open 5173 --dont-wait --admission creator_only --name "React Router Dev Server"
+        npm run dev -- --host 0.0.0.0 --port 5173
+      ready: |
+        curl -sf http://localhost:5173 > /dev/null
