@@ -7,4 +7,10 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
   },
+  server: {
+    // Bind to all interfaces and accept forwarded Host headers so the dev
+    // server is reachable through the Ona environment's port forwarding.
+    host: true,
+    allowedHosts: true,
+  },
 });
