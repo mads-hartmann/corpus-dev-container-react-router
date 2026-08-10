@@ -1,0 +1,31 @@
+tasks:
+  install-dependencies:
+    name: Install dependencies
+    command: npm ci
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  build:
+    name: Build
+    command: npm run build
+    dependsOn:
+      - install-dependencies
+    triggeredBy:
+      - manual
+
+services:
+  dev-server:
+    name: Dev server
+    commands:
+      start: |
+        allowed_host="$(ona environment port get 5173 -f URL | cut -c 9-)"
+        __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS="$allowed_host" npm run dev -- --host 0.0.0.0 &
+        server_pid=$!
+        ona environment port open 5173 --admission creator_only --name "Dev server"
+        wait "$server_pid"
+      ready: curl --fail --silent http://localhost:5173 > /dev/null
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
