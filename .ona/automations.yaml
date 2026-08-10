@@ -1,0 +1,32 @@
+tasks:
+  install-dependencies:
+    name: Install dependencies
+    description: Install the locked npm dependencies.
+    command: npm ci
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  build:
+    name: Build
+    description: Build the React Router application for production.
+    command: npm run build
+    triggeredBy:
+      - manual
+    dependsOn:
+      - install-dependencies
+
+services:
+  dev-server:
+    name: Dev Server
+    description: Run the React Router development server with hot module replacement.
+    commands:
+      start: |
+        ona environment port open 5173 --admission creator_only --name "Dev Server" --protocol http
+        export __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS="$(ona environment port get 5173 -f URL | cut -c 9- | cut -d/ -f1)"
+        npm run dev -- --host 0.0.0.0
+      ready: curl -fsS http://localhost:5173
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
