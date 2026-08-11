@@ -1,0 +1,11 @@
+{
+  "name": "React Router",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": {
+      "label": "React Router dev server",
+      "onAutoForward": "openPreview"
+    }
+  }
+}
