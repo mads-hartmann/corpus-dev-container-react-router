@@ -1,0 +1,33 @@
+tasks:
+  installDeps:
+    name: Install dependencies
+    description: Install the Node.js dependencies from the lockfile.
+    command: npm ci
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  build:
+    name: Build
+    description: Create the production React Router build.
+    command: npm run build
+    triggeredBy:
+      - manual
+    dependsOn:
+      - installDeps
+
+services:
+  dev-server:
+    name: React Router dev server
+    description: Run the React Router development server with HMR.
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
+    commands:
+      start: |
+        set -e
+        ona environment port open 5173 --admission creator_only --name "React Router dev server"
+        exposed_host="$(ona environment port get 5173 -f URL | cut -c 9-)"
+        __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS="$exposed_host" npm run dev -- --host 0.0.0.0
+      ready: curl -fsS http://localhost:5173
