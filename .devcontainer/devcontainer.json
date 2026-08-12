@@ -1,0 +1,6 @@
+{
+  "name": "React Router",
+  "build": {
+    "dockerfile": "Dockerfile"
+  }
+}
