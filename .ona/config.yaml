@@ -1,0 +1,32 @@
+tasks:
+  install:
+    name: Install dependencies
+    command: npm ci
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+  build:
+    name: Build application
+    command: npm run build
+    dependsOn:
+      - install
+    triggeredBy:
+      - manual
+
+services:
+  app:
+    name: React Router development server
+    description: React Router development server with Vite HMR
+    commands:
+      start: |
+        ona environment port open 5173 --admission creator_only --name "React Router development server"
+        export ONA_EXPOSED_HOST="$(ona environment port get 5173 -f URL | cut -c 9-)"
+        export __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS="$ONA_EXPOSED_HOST"
+        npm run dev -- --host 0.0.0.0
+      ready: |
+        export ONA_EXPOSED_HOST="$(ona environment port get 5173 -f URL | cut -c 9-)"
+        curl -fsS -H "Host: ${ONA_EXPOSED_HOST}" http://localhost:5173
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
