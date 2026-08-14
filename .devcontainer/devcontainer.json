@@ -1,0 +1,4 @@
+{
+  "name": "React Router",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24"
+}
